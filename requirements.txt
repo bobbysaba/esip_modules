@@ -1,0 +1,9 @@
+# Python packages available to code cells in modules.
+# Add what your module needs here (keep it minimal; the site rebuilds from scratch in CI).
+jupyter
+numpy
+pandas
+matplotlib
+# xarray
+# netCDF4
+# cartopy

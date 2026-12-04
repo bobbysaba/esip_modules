@@ -1,0 +1,85 @@
+---
+title: "Create your first Earth science repository"
+---
+
+**Goal:** set up a small, realistic research project: `peru-precip-analysis`, with a README and an example analysis script.
+
+## 1. Explain
+
+A **repository** is the home of a project: its files, its history, and the settings for who can see and change it.
+Good organization and documentation make it much easier for others (and future you) to understand and reuse your work.
+
+## 2. Explore
+
+### Tour of a repository
+
+::: {.annotated}
+![A simplified mock-up of a GitHub repository page for peru-precip-analysis](../../assets/images/mock-repo.svg)
+
+- 36,8 | Repository name :: Pick a clear, descriptive name, for example `peru-precip-analysis`. Avoid names like `project1`.
+- 50,8 | Public or private :: A public repository can be viewed by anyone. A private repository restricts access to authorized collaborators.
+- 79,19 | Branch selector :: Shows the branch you are viewing. New repositories start with `main`.
+- 12,44 | Files :: The scripts, documentation, and small data files in the project.
+- 80,44 | Commit history :: Every saved checkpoint, with its message and author.
+- 12,81 | README :: The project's front page. It is displayed automatically below the file list.
+:::
+
+### What belongs in a README?
+
+::: {.callout-note collapse="true" title="What belongs in a README?"}
+- The research question
+- A short project description
+- Instructions for running the code
+- Data sources (with links or DOIs)
+- Contact or citation information
+:::
+
+## 3. Demonstrate
+
+::: {.panel-tabset}
+## Explore mode
+
+Follow the steps below and use the repository tour above to see each part of the interface.
+
+## Try it yourself
+
+1. Create a GitHub account and open your profile page.
+2. Click **New repository**.
+3. Choose a clear repository name, for example `peru-precip-analysis`.
+4. Decide whether the repository is **public** (anyone can view it) or **private** (only collaborators you choose).
+5. Tick **Add a README file** to initialize the repository.
+6. Explore the interface: files, commit history, branches, and settings.
+:::
+
+### Decision scenario
+
+::: {.scenario}
+**You are working with publicly available precipitation data and unpublished research code. What should you consider before making the repository public?**
+
+Think about it, then open the notes below.
+:::
+
+::: {.callout-tip collapse="true" title="Things to consider"}
+- Does your institution, funder, or co-authors' agreement allow sharing unpublished code yet?
+- Does the repository contain anything sensitive: credentials, restricted data, personal information?
+- You can start private and switch to public later, when you are ready.
+- Public data does not make unpublished *analysis* public. Those are separate decisions.
+:::
+
+## 4. Check
+
+::: {.quiz}
+**Which is the best name for the repository?**
+
+- [ ] `project1` :: This says nothing about the content.
+- [x] `peru-precip-analysis` :: It is descriptive, lowercase, and uses hyphens instead of spaces.
+- [ ] `My Precip Stuff (final)` :: Spaces and parentheses cause problems in URLs and commands, and "final" never is.
+:::
+
+## 5. Apply
+
+Open one of your own projects and check it against the README list above. Which items are missing?
+
+::: {.takeaway}
+A repository is a home for a project, and good organization and documentation make it easier for others to understand and reuse your work.
+:::

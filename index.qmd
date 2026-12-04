@@ -1,0 +1,29 @@
+---
+title: "ESIP Learning Modules"
+subtitle: "Short, interactive modules on open Earth science practices"
+toc: false
+---
+
+Welcome. These modules are built collaboratively by ESIP community groups. Each one is short,
+uses a consistent structure, and relies on a realistic Earth science example rather than abstract toy problems.
+
+## Start here
+
+| Module | Audience | Time |
+|--------|----------|------|
+| [1. GitHub for Earth Scientists](modules/01-github-basics/index.qmd) | Beginners: no Git or GitHub experience needed | ~90 min |
+
+See the [module list](modules/index.qmd) for everything available.
+
+## How each lesson page works
+
+1. **Explain**: one idea in plain language, with an Earth science example.
+2. **Explore**: click through an interactive example. No software or account needed.
+3. **Demonstrate**: numbered steps. *Explore mode* is a simulation; *Try it yourself* is optional hands-on practice.
+4. **Check**: one or two questions, with feedback for right *and* wrong answers.
+5. **Apply**: a small action or checklist for your own project.
+
+## Contribute a module
+
+Anyone in the community can propose or write a module, in Markdown on GitHub or in Word/Google Docs.
+See the [contributor guide](https://github.com/YOUR-ORG/esip_modules/blob/main/CONTRIBUTING.md).

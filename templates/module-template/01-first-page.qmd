@@ -1,0 +1,51 @@
+---
+title: "TODO: Page title"
+---
+
+**Goal:** TODO: one sentence on what the learner will understand or do on this page.
+
+## 1. Explain
+
+TODO: Introduce one idea in plain language, with a relatable Earth science example and a sentence on why it matters.
+
+## 2. Explore
+
+TODO: An interactive example. Pick from the components in CONTRIBUTING.md (collapsible callout, annotated image,
+glossary, tabs, sorting activity). You do not need a new interaction type for every concept.
+
+::: {.callout-note collapse="true" title="Click to expand"}
+TODO: Hidden-until-clicked explanation.
+:::
+
+## 3. Demonstrate
+
+::: {.panel-tabset}
+## Explore mode
+
+TODO: A simulated walk-through that needs no software or account. Say what the learner should expect to see at each step.
+
+## Try it yourself
+
+TODO: Optional numbered steps the learner can do on their own computer or account.
+
+1. TODO
+2. TODO
+:::
+
+## 4. Check
+
+::: {.quiz}
+**TODO: Question?**
+
+- [ ] Wrong answer :: Why it is wrong.
+- [x] Right answer :: Why it is right.
+- [ ] Another wrong answer :: Why it is wrong.
+:::
+
+## 5. Apply
+
+TODO: A small action the learner can take in their own project, or a checklist to refer back to.
+
+::: {.takeaway}
+TODO: The one sentence you want learners to remember.
+:::

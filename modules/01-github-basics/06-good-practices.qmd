@@ -1,0 +1,111 @@
+---
+title: "Good practices for Earth science projects"
+---
+
+**Goal:** tie the technical skills back to the larger mission of making Earth science data more accessible and reusable. This page connects to the wider module series about data practices, not just learning the platform.
+
+## 1. Explain
+
+- **Write useful documentation.** Explain the scientific question, methods, data sources, processing steps, and how to run the code.
+- **Keep commits meaningful.** Each commit should describe a reasonably focused change.
+- **Organize project files consistently.** Use descriptive filenames and a predictable directory structure.
+- **Cite datasets and software.** Include dataset references, DOIs where available, and relevant software versions.
+- **Make analyses reproducible.** Document dependencies, environment requirements, parameters, and processing choices.
+- **Be careful with research data.** Large gridded datasets, restricted observations, credentials, and other sensitive information should not automatically be committed to a repository.
+- **Use an appropriate license.** Licenses clarify what others may do when reusing your code and documentation.
+
+::: {.callout-important title="Earth science distinction"}
+GitHub is a great place for code, documentation, configuration files, and small example datasets, but it is not necessarily the right place to host all underlying research data. Large output, archives, and datasets may be better stored in a dedicated data repository or established data archive, with the GitHub project documenting how to access them.
+:::
+
+## 2. Explore
+
+### Should this file go in GitHub?
+
+::: {.sort}
+Sort each file.
+
+- A Python script that calculates anomalies :: Yes, commit it :: Code is exactly what version control is for.
+- A small CSV sample of precipitation data (a few KB) :: Yes, commit it :: Small example data help others run your code.
+- A multi-gigabyte NetCDF file of gridded output :: Use a data archive :: Large files bloat the repository. Store them in a data repository and document how to get them.
+- A file containing an API key :: Never commit it :: Credentials in a public (or even private) repository can be exposed. Keep them out of the repository entirely.
+- README.md :: Yes, commit it :: Documentation belongs with the code.
+:::
+
+### Repository readiness checklist
+
+- [ ] README states the research question and how to run the code
+- [ ] Data sources are cited, with DOIs where available
+- [ ] Dependencies and software versions are listed
+- [ ] No credentials or restricted data are committed
+- [ ] Large data are archived elsewhere, with access instructions
+- [ ] A license file is included
+- [ ] Commit messages describe what changed
+
+## 3. Demonstrate
+
+::: {.panel-tabset}
+## Explore mode
+
+Compare the two project layouts and spot the differences:
+
+```
+Poorly documented                 Well organized
+-----------------                 --------------
+precip/                           peru-precip-analysis/
+├── a.py                          ├── README.md
+├── b.py                          ├── LICENSE
+├── data_final.nc  (4.2 GB)       ├── environment.yml
+├── key.txt                       ├── data/README.md  (where to download)
+└── figs/                         ├── scripts/anomalies.py
+                                  └── figures/
+```
+
+## Try it yourself
+
+Pick one of your own repositories and add what is missing from the checklist above. Commit each addition separately with a clear message.
+:::
+
+### Final scenario
+
+::: {.scenario}
+A colleague shares a repository with no README, scripts named `a.py` and `b.py`, a 4 GB data file, and a text file called `key.txt`. **List three improvements, in priority order.**
+:::
+
+::: {.callout-tip collapse="true" title="Example answer"}
+1. Remove `key.txt` from the repository and from its history, and rotate the key. A leaked credential is the most urgent problem.
+2. Move the 4 GB file to a data archive and document how to download it.
+3. Add a README that explains the research question, data sources, and how to run the code; rename the scripts descriptively.
+:::
+
+## 4. Check
+
+::: {.quiz}
+**Where should a 6 GB NetCDF output file go?**
+
+- [ ] Committed straight to the GitHub repository :: Very large files are slow to clone and can exceed GitHub's size limits.
+- [x] A dedicated data repository or archive, documented from the README :: Others can find and cite the data, and your repository stays light.
+- [ ] Emailed to collaborators :: This is not discoverable, citable, or reproducible.
+:::
+
+## 5. Apply
+
+Run through the readiness checklist for one of your own projects and fix the first unchecked item today.
+
+::: {.takeaway}
+Version control is a means to an end: research that other scientists can understand, reproduce, and reuse.
+:::
+
+---
+
+## Where next
+
+Topics for potential future modules:
+
+- Resolving merge conflicts
+- Undoing or reverting changes
+- `.gitignore` and large data files
+- Forking projects and contributing to public repositories
+- GitHub Issues and project management
+- Branch protection, automated testing, and continuous integration
+- Connecting GitHub with other services (for example Zenodo)

@@ -1,0 +1,59 @@
+project:
+  type: website
+  # Only these files are rendered. Templates and docs (README, CONTRIBUTING, templates/) are not published.
+  render:
+    - index.qmd
+    - modules/**/*.qmd
+  output-dir: _site
+
+website:
+  title: "ESIP Learning Modules"
+  site-url: https://YOUR-ORG.github.io/esip_modules/   # TODO: update once the repo has a home
+  repo-url: https://github.com/YOUR-ORG/esip_modules   # TODO: update
+  repo-actions: [edit, issue]
+  page-navigation: true
+  navbar:
+    left:
+      - text: "Home"
+        href: index.qmd
+      - text: "Modules"
+        href: modules/index.qmd
+  sidebar:
+    - title: "Modules"
+      style: docked
+      search: true
+      contents:
+        - modules/index.qmd
+        # ---- Add one block like this per module (see CONTRIBUTING.md) ----
+        - section: "1. GitHub for Earth Scientists"
+          contents:
+            - modules/01-github-basics/index.qmd
+            - modules/01-github-basics/01-why-github.qmd
+            - modules/01-github-basics/02-git-vs-github.qmd
+            - modules/01-github-basics/03-first-repo.qmd
+            - modules/01-github-basics/04-track-changes.qmd
+            - modules/01-github-basics/05-collaborate.qmd
+            - modules/01-github-basics/06-good-practices.qmd
+  page-footer:
+    center: "ESIP Learning Modules"   # TODO: add license statement once the organization chooses one
+
+format:
+  html:
+    theme:
+      light: cosmo
+      dark: darkly
+    toc: true
+    toc-depth: 3
+    code-copy: true
+    code-line-numbers: false
+    smooth-scroll: true
+    css: assets/modules.css
+    include-after-body: assets/interactive.html
+
+# Python code cells: run at build time with the packages in requirements.txt.
+# `freeze: auto` re-runs a page only when its source changes, which keeps builds fast.
+execute:
+  freeze: auto
+  echo: true
+  warning: false
+jupyter: python3

@@ -1,0 +1,102 @@
+---
+title: "Git vs. GitHub: understanding the basics"
+---
+
+**Goal:** build a simple mental model before using any commands.
+
+## 1. Explain
+
+- **Git** is the version-history system that keeps track of your project's changes, on your computer.
+- **GitHub** is the online collaboration space where you can share that history with other people.
+
+You can use Git without GitHub. GitHub adds hosting, sharing, review tools, and project pages on top of Git.
+
+## 2. Explore
+
+### Glossary (click a term)
+
+::: {.glossary}
+Git
+: A tool that tracks changes to files over time on your computer.
+
+GitHub
+: An online platform where Git repositories can be hosted and shared.
+
+Repository (repo)
+: A project space containing files and, when managed with Git, their version history.
+
+Commit
+: A saved checkpoint describing a set of changes.
+
+Branch
+: A separate line of development where you can work on changes without immediately changing another branch.
+
+Merge
+: Combining changes from one branch into another.
+
+Pull request (PR)
+: A proposal to incorporate changes into another branch, often with discussion and review.
+
+Clone
+: Making a local copy of a repository, including its Git history.
+
+Push
+: Sending your local commits to a remote repository, such as one hosted on GitHub.
+
+Pull
+: Fetching changes from a remote repository and integrating them into your current branch.
+:::
+
+### Git or GitHub?
+
+::: {.sort}
+Decide which tool each item belongs to.
+
+- Tracks the history of `anomalies.py` on your laptop :: Git :: Git does this locally, even with no internet connection.
+- Hosts a copy of your repository so collaborators can see it :: GitHub :: Hosting and sharing is GitHub's role.
+- Records a checkpoint with `git commit` :: Git :: Commits are a Git concept.
+- Shows a pull request page for discussing a proposed change :: GitHub :: Pull requests are a GitHub feature built on top of Git branches.
+- Lets you roll back to an earlier version of a script :: Git :: The history lives in Git.
+:::
+
+## 3. Demonstrate
+
+### Edit, commit, push
+
+::: {.panel-tabset}
+## Explore mode
+
+| Step | Where | What happens |
+|------|-------|--------------|
+| 1. Edit `anomalies.py` | Your computer | The file is changed but Git has not recorded it yet. |
+| 2. `git commit` | Your computer | Git saves a checkpoint to your local history. |
+| 3. `git push` | Your computer → GitHub | Your new commits appear in the online repository. |
+
+## Try it yourself
+
+Come back to this after the next page, once you have a repository. The commands are:
+
+```bash
+git commit -m "Describe your change"
+git push
+```
+:::
+
+## 4. Check
+
+::: {.quiz}
+**Your internet connection is down. Which of these can you still do?**
+
+- [x] Commit changes to your local repository :: Git works entirely on your computer.
+- [ ] Push commits to GitHub :: Pushing sends commits over the internet to GitHub, so you need a connection.
+- [x] Look at your project's history :: The history is stored locally.
+- [ ] Open a pull request :: Pull requests are a GitHub feature and need the website.
+:::
+
+## 5. Apply
+
+Which of the glossary terms would you need to explain to a collaborator who has never used GitHub? Pick the two you find hardest and write a one-sentence explanation of each in your own words.
+
+::: {.takeaway}
+Git is the history on your computer. GitHub is where that history is shared.
+:::

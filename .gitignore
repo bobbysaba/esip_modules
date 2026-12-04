@@ -1,0 +1,10 @@
+/_site/
+/.quarto/
+*_files/
+.ipynb_checkpoints/
+__pycache__/
+.venv/
+.DS_Store
+# Note: _freeze/ IS committed so CI doesn't re-run unchanged Python cells.
+
+**/*.quarto_ipynb

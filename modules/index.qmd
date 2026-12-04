@@ -1,0 +1,10 @@
+---
+title: "Modules"
+toc: false
+---
+
+| # | Module | Status |
+|---|--------|--------|
+| 1 | [GitHub for Earth Scientists](01-github-basics/index.qmd) | Draft |
+
+*Future modules in this series will cover data practices such as metadata, data citation and repositories, and FAIR principles.*

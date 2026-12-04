@@ -1,0 +1,167 @@
+---
+title: "Track changes and experiment safely"
+---
+
+**Goal:** learn the basic Git workflow without overwhelming yourself.
+
+## 1. Explain
+
+Git records your work in small, labeled checkpoints called **commits**. The everyday loop has four steps:
+
+1. **Edit a file.** For example, change the precipitation calculation.
+2. **Stage the changes.** Choose which changes to include in the next checkpoint.
+3. **Commit the changes.** Create a checkpoint with a descriptive message.
+4. **Review the history.** See how the project changed over time.
+
+## 2. Explore
+
+### Commands
+
+| Command | What it does |
+|---------|--------------|
+| `git init` | Starts Git tracking in a local project directory. |
+| `git status` | Shows which files are modified, staged, or untracked. |
+| `git add` | Stages changes for the next commit. |
+| `git commit -m "..."` | Saves a checkpoint with a descriptive message. |
+| `git log` | Displays commit history. |
+| `git diff` | Shows changes between file versions or working states. |
+
+::: {.callout-note collapse="true" title="What does git status do?"}
+It answers "where am I?": which files you have changed, which are staged for the next commit, and which Git is not tracking yet. It never changes anything, so run it as often as you like.
+:::
+
+::: {.callout-note collapse="true" title="What does git add do?"}
+It moves changes into the *staging area*, a holding spot where you assemble the next commit. This lets you commit related changes together even when you have edited several files.
+:::
+
+::: {.callout-note collapse="true" title="What does git commit do?"}
+It saves everything staged as one checkpoint, with your message, your name, and a timestamp. The `-m` option supplies the message on the command line.
+:::
+
+::: {.callout-note collapse="true" title="What does git log do?"}
+It lists the commits in reverse chronological order, newest first. Each has a unique ID, an author, a date, and the message.
+:::
+
+::: {.callout-note collapse="true" title="What does git diff do?"}
+It shows the exact lines that were added or removed since the last checkpoint (or between any two points in history).
+:::
+
+### Before and after
+
+::: {.panel-tabset}
+## Before
+
+```python
+def monthly_anomalies(precip):
+    climatology = precip.groupby(precip.index.month).mean()
+    return precip - climatology.reindex(precip.index.month).values
+```
+
+## After
+
+```python
+def monthly_anomalies(precip, baseline=("1991", "2020")):
+    base = precip.loc[baseline[0]:baseline[1]]
+    climatology = base.groupby(base.index.month).mean()
+    return precip - climatology.reindex(precip.index.month).values
+```
+
+## Diff
+
+```diff
+-def monthly_anomalies(precip):
+-    climatology = precip.groupby(precip.index.month).mean()
++def monthly_anomalies(precip, baseline=("1991", "2020")):
++    base = precip.loc[baseline[0]:baseline[1]]
++    climatology = base.groupby(base.index.month).mean()
+     return precip - climatology.reindex(precip.index.month).values
+```
+:::
+
+### Run the code
+
+This cell runs when the site is built, using synthetic data (not real observations). It shows why the baseline choice matters, which is exactly the kind of change you want recorded in history.
+
+```{python}
+#| label: fig-baseline
+#| fig-cap: "Anomalies of the same synthetic series relative to two different baselines."
+import numpy as np
+import pandas as pd
+import matplotlib.pyplot as plt
+
+rng = np.random.default_rng(42)
+idx = pd.date_range("1981-01", "2020-12", freq="MS")
+trend = np.linspace(0, 15, len(idx))                      # slow wetting trend, mm/month
+season = 80 + 60 * np.sin(2 * np.pi * (idx.month - 1) / 12)
+precip = pd.Series(season + trend + rng.normal(0, 15, len(idx)), index=idx)
+
+def monthly_anomalies(precip, baseline=("1981", "2010")):
+    base = precip.loc[baseline[0]:baseline[1]]
+    climatology = base.groupby(base.index.month).mean()
+    return precip - climatology.reindex(precip.index.month).values
+
+old = monthly_anomalies(precip, ("1981", "2010"))
+new = monthly_anomalies(precip, ("1991", "2020"))
+
+fig, ax = plt.subplots(figsize=(8, 3))
+old.rolling(12).mean().plot(ax=ax, label="1981-2010 baseline")
+new.rolling(12).mean().plot(ax=ax, label="1991-2020 baseline")
+ax.set_ylabel("Anomaly (mm/month)")
+ax.legend()
+plt.show()
+```
+
+The shapes are identical but the values are shifted. Without a commit message that says which baseline you used, that is easy to forget.
+
+## 3. Demonstrate
+
+::: {.panel-tabset}
+## Explore mode
+
+You change `anomalies.py` to use a 1991-2020 baseline. The terminal shows:
+
+```
+$ git status
+modified:   anomalies.py
+
+$ git add anomalies.py
+$ git commit -m "Calculate monthly precip anomalies using 1991-2020 baseline"
+[main a1f3c9e] Calculate monthly precip anomalies using 1991-2020 baseline
+ 1 file changed, 3 insertions(+), 2 deletions(-)
+
+$ git log --oneline
+a1f3c9e Calculate monthly precip anomalies using 1991-2020 baseline
+7be02d4 Add SST comparison script
+d41a9b0 First working anomaly calculation
+```
+
+The new commit sits on top of the history, and the earlier states are still there.
+
+## Try it yourself
+
+In your own copy of the project:
+
+1. Edit `anomalies.py` to use a different baseline.
+2. Run `git status` and `git diff` to see what changed.
+3. Run `git add anomalies.py`.
+4. Run `git commit -m "your message"`.
+5. Run `git log` to see your new commit.
+:::
+
+## 4. Check
+
+::: {.quiz}
+**Which commit message is the most useful?**
+
+- [ ] `changes` :: It does not say what changed.
+- [ ] `update script` :: Which script? Updated how? Months later this will not help.
+- [x] `calculate monthly precip anomalies using 1991-2020 baseline` :: It names exactly what was done and the key parameter.
+:::
+
+## 5. Apply
+
+In a project you already have, write the commit message you *would* have written for your last significant change. Would a collaborator understand it without opening the file?
+
+::: {.takeaway}
+Small, well-described commits turn your history into a readable record of how your analysis evolved.
+:::

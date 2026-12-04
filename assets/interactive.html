@@ -1,0 +1,208 @@
+<script>
+/*
+ * Interactive components for ESIP modules.
+ * Authors write plain Markdown inside a fenced div (e.g. ::: {.quiz}); this script
+ * upgrades the rendered HTML. See CONTRIBUTING.md for the syntax of each component.
+ * If JavaScript fails, the underlying list/text is still readable.
+ */
+(function () {
+  "use strict";
+
+  var SEP = " :: ";
+
+  function el(tag, cls, html) {
+    var e = document.createElement(tag);
+    if (cls) e.className = cls;
+    if (html !== undefined) e.innerHTML = html;
+    return e;
+  }
+
+  // Split "a :: b :: c" into trimmed parts (HTML-aware: operates on innerHTML).
+  function parts(html) {
+    return html.split(SEP).map(function (s) { return s.trim(); });
+  }
+
+  // Inner HTML of a list item without any task-list checkbox or wrapping <label>.
+  function itemHTML(li) {
+    var c = li.cloneNode(true);
+    Array.prototype.forEach.call(c.querySelectorAll("input[type=checkbox]"), function (i) { i.remove(); });
+    var label = c.querySelector(":scope > label");
+    return (label ? label.innerHTML : c.innerHTML).trim();
+  }
+
+  function isChecked(li) {
+    var box = li.querySelector("input[type=checkbox]");
+    return !!(box && (box.checked || box.hasAttribute("checked")));
+  }
+
+  /* ---------------- Quiz ----------------
+   * ::: {.quiz}
+   * **Question text?**
+   *
+   * - [ ] Wrong option :: Why it is wrong
+   * - [x] Right option :: Why it is right
+   * :::
+   * Multiple [x] items are allowed; any of them counts as correct.
+   */
+  function buildQuiz(div) {
+    var list = div.querySelector("ul");
+    if (!list) return;
+    var items = Array.prototype.slice.call(list.children);
+    var options = items.map(function (li) {
+      var p = parts(itemHTML(li));
+      return { text: p[0], why: p[1] || "", ok: isChecked(li) };
+    });
+    var box = el("div", "q-options");
+    var feedback = el("div", "q-feedback");
+    feedback.setAttribute("aria-live", "polite");
+    options.forEach(function (o) {
+      var b = el("button", "q-option", o.text);
+      b.type = "button";
+      b.addEventListener("click", function () {
+        Array.prototype.forEach.call(box.children, function (x) { x.classList.remove("correct", "incorrect"); });
+        b.classList.add(o.ok ? "correct" : "incorrect");
+        feedback.className = "q-feedback " + (o.ok ? "correct" : "incorrect");
+        feedback.innerHTML = "<strong>" + (o.ok ? "Correct. " : "Not quite. ") + "</strong>" + o.why;
+      });
+      box.appendChild(b);
+    });
+    list.replaceWith(box);
+    div.appendChild(feedback);
+  }
+
+  /* ---------------- Sorting activity ----------------
+   * ::: {.sort}
+   * Instruction paragraph (optional)
+   *
+   * - Item label :: Category :: Optional explanation
+   * :::
+   */
+  function buildSort(div) {
+    var list = div.querySelector("ul");
+    if (!list) return;
+    var rows = Array.prototype.map.call(list.children, function (li) {
+      var p = parts(itemHTML(li));
+      return { label: p[0], cat: p[1], note: p[2] || "" };
+    });
+    var cats = [];
+    rows.forEach(function (r) { if (r.cat && cats.indexOf(r.cat) < 0) cats.push(r.cat); });
+    var correct = 0;
+    var score = el("div", "s-score");
+    score.setAttribute("aria-live", "polite");
+    var wrap = el("div", "s-items");
+    rows.forEach(function (r) {
+      var item = el("div", "s-item");
+      item.appendChild(el("div", "s-label", r.label));
+      var choices = el("div", "s-choices");
+      var note = el("div", "s-note");
+      var done = false;
+      cats.forEach(function (c) {
+        var b = el("button", "s-choice", c);
+        b.type = "button";
+        b.addEventListener("click", function () {
+          if (done) return;
+          if (c === r.cat) {
+            done = true;
+            b.classList.add("correct");
+            note.innerHTML = "<strong>Correct.</strong> " + r.note;
+            correct += 1;
+            if (correct === rows.length) score.textContent = "All " + rows.length + " sorted.";
+            else score.textContent = correct + " of " + rows.length + " sorted.";
+          } else {
+            b.classList.add("incorrect");
+            note.innerHTML = "<strong>Try again.</strong>";
+          }
+        });
+        choices.appendChild(b);
+      });
+      item.appendChild(choices);
+      item.appendChild(note);
+      wrap.appendChild(item);
+    });
+    list.replaceWith(wrap);
+    div.appendChild(score);
+  }
+
+  /* ---------------- Annotated image ----------------
+   * ::: {.annotated}
+   * ![Alt text](images/screenshot.png)
+   *
+   * - 12,30 | Repository name :: This is where ...
+   * - 70,15 | Public/Private badge :: ...
+   * :::
+   * Coordinates are percentages from the top-left corner (x,y).
+   */
+  function buildAnnotated(div) {
+    var img = div.querySelector("img");
+    var list = div.querySelector("ul");
+    if (!img || !list) return;
+    var stage = el("div", "a-stage");
+    img.parentNode.insertBefore(stage, img);
+    stage.appendChild(img);
+    var panel = el("div", "a-panel", "Select a marker to read about that part of the image.");
+    panel.setAttribute("aria-live", "polite");
+    var pins = [];
+    Array.prototype.forEach.call(list.children, function (li, i) {
+      var p = parts(itemHTML(li));
+      var head = p[0].split("|");
+      var xy = head[0].split(",");
+      var title = (head[1] || "").trim();
+      var pin = el("button", "a-pin", String(i + 1));
+      pin.type = "button";
+      pin.style.left = parseFloat(xy[0]) + "%";
+      pin.style.top = parseFloat(xy[1]) + "%";
+      pin.setAttribute("aria-label", "Marker " + (i + 1) + ": " + title.replace(/<[^>]+>/g, ""));
+      pin.setAttribute("aria-pressed", "false");
+      pin.addEventListener("click", function () {
+        pins.forEach(function (x) { x.setAttribute("aria-pressed", "false"); });
+        pin.setAttribute("aria-pressed", "true");
+        panel.innerHTML = "<strong>" + (i + 1) + ". " + title + "</strong><br>" + (p[1] || "");
+      });
+      pins.push(pin);
+      stage.appendChild(pin);
+    });
+    list.replaceWith(panel);
+  }
+
+  /* ---------------- Glossary ----------------
+   * ::: {.glossary}
+   * Term
+   * : Definition
+   * :::
+   * Each term becomes a click-to-reveal row.
+   */
+  function buildGlossary(div) {
+    var dl = div.querySelector("dl");
+    if (!dl) return;
+    var out = el("div");
+    var kids = Array.prototype.slice.call(dl.children);
+    for (var i = 0; i < kids.length; i++) {
+      if (kids[i].tagName !== "DT") continue;
+      var d = el("details");
+      d.appendChild(el("summary", "", kids[i].innerHTML));
+      var body = el("div");
+      while (kids[i + 1] && kids[i + 1].tagName === "DD") {
+        body.innerHTML += kids[i + 1].innerHTML;
+        i++;
+      }
+      d.appendChild(body);
+      out.appendChild(d);
+    }
+    dl.replaceWith(out);
+  }
+
+  function init() {
+    var map = { ".quiz": buildQuiz, ".sort": buildSort, ".annotated": buildAnnotated, ".glossary": buildGlossary };
+    Object.keys(map).forEach(function (sel) {
+      Array.prototype.forEach.call(document.querySelectorAll("div" + sel), function (d) {
+        if (d.dataset.built) return;
+        d.dataset.built = "1";
+        try { map[sel](d); } catch (e) { console.warn("Component " + sel + " failed:", e); }
+      });
+    });
+  }
+
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init);
+  else init();
+})();
+</script>

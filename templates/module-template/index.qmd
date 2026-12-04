@@ -1,0 +1,32 @@
+---
+title: "TODO: Module title"
+subtitle: "TODO: one-line subtitle"
+description: "TODO: one or two sentences shown in search results and link previews."
+authors:
+  - name: "TODO: Your name"
+    affiliation: "TODO: Group / Institution"
+audience: "TODO: who this is for and what they should already know"
+time: "~60 minutes"
+status: draft   # draft | review | published
+---
+
+## Purpose
+
+TODO: Why does this module exist? What will learners be able to do afterwards?
+
+## Learning objectives
+
+By the end of this module, you should be able to:
+
+1. TODO: Start with an action verb (explain, create, compare, identify...).
+2. TODO
+3. TODO
+
+## Running example
+
+TODO: Describe the single Earth science example used throughout the module.
+
+## Pages
+
+1. [TODO: First page title](01-first-page.qmd)
+2. [TODO: Second page title](02-second-page.qmd)

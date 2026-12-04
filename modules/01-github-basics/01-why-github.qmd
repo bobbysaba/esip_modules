@@ -1,0 +1,104 @@
+---
+title: "Why should Earth scientists use GitHub?"
+---
+
+**Goal:** understand the problem before we introduce the tool.
+
+## 1. Explain
+
+### Scenario: extreme precipitation in Peru
+
+You are studying extreme precipitation in Peru. Your project folder has:
+
+- a Python script that calculates monthly precipitation anomalies,
+- a Python script that creates maps,
+- a Python script that compares precipitation with SST.
+
+Over several weeks you modify the scripts, update your figures, and try different methods.
+A few weeks later, your code breaks.
+
+> What did you change? Can you recover the version that worked?
+
+### What is version control?
+
+Version control records the history of your files: what changed, when, why, and who changed it.
+You can look back at any earlier state and return to it.
+
+Saving copies such as `analysis_version1.py`, `analysis_version2.py`, and `analysis_version3.py` is not a reliable
+long-term strategy. Names stop meaning anything (`analysis_final_v2_REAL.py`), nothing records *why* a file changed,
+and it is easy to edit the wrong copy.
+
+A tracked history helps researchers understand how an analysis evolved. A *shared* repository also lets
+collaborators review and reuse each other's code.
+
+## 2. Explore
+
+### Folder of copies vs. tracked history
+
+::: {.panel-tabset}
+## Manual copies
+
+```
+peru-precip/
+├── anomalies.py
+├── anomalies_v2.py
+├── anomalies_v3.py
+├── anomalies_v3_baseline1991.py
+├── anomalies_final.py
+├── anomalies_final_REALLY.py
+├── map_precip.py
+└── map_precip_old.py
+```
+
+Which one produced Figure 2? Which differences matter? Nobody knows.
+
+## Tracked history
+
+```
+peru-precip/
+├── anomalies.py
+└── map_precip.py
+
+History of anomalies.py
+  a1f3c9e  Calculate monthly precip anomalies using 1991-2020 baseline
+  7be02d4  Add SST comparison script
+  02c8e17  Fix off-by-one error in month indexing
+  d41a9b0  First working anomaly calculation
+```
+
+One file, many labeled checkpoints. You can compare any two and return to any of them.
+:::
+
+### What could go wrong?
+
+::: {.callout-warning collapse="true" title="Lost changes"}
+You overwrite a script with an older copy, or your laptop fails before you back up. Weeks of edits vanish with no way to recover the intermediate steps.
+:::
+
+::: {.callout-warning collapse="true" title="Undocumented methods"}
+You changed the climatological baseline from 1981-2010 to 1991-2020 to match a new reference. Months later, neither you nor your co-author can say which baseline produced the figure in the draft.
+:::
+
+::: {.callout-warning collapse="true" title="Collaborators overwriting each other's work"}
+Two people edit `anomalies.py` and email it back and forth. One set of edits silently replaces the other.
+:::
+
+## 3. Check
+
+::: {.quiz}
+**Which problem would version control help you solve?**
+
+- [ ] Making a dataset smaller so it downloads faster :: Version control does not compress your data. Large datasets usually need a different solution (see the last page).
+- [x] Recovering the version of a script that worked last month :: Each commit is a checkpoint you can return to.
+- [ ] Making a model run faster :: Version control tracks changes. It does not change how your code performs.
+- [x] Seeing what a collaborator changed in a shared analysis :: History and diffs show exactly what changed, when, and by whom.
+:::
+
+## 4. Apply
+
+Think about your current project. Which of the three problems above (lost changes, undocumented methods,
+overwritten work) have you already run into? Write down one sentence naming it.
+
+::: {.takeaway}
+GitHub is not just a place to store code. Used well, it helps researchers manage changes, communicate methods, and collaborate more effectively.
+:::

@@ -1,0 +1,52 @@
+---
+title: "GitHub for Earth Scientists"
+subtitle: "A beginner's guide to version control and collaboration"
+description: "Introduces Git and GitHub for tracking changes, organizing research projects, documenting workflows, and collaborating."
+authors:
+  - name: "TODO: Author Name"
+    affiliation: "TODO: Group / Institution"
+audience: "Earth science students, researchers, and professionals with little or no version-control experience"
+time: "~90 minutes"
+status: draft
+---
+
+## Purpose
+
+Introduce Earth science students and professionals to Git and GitHub as tools for tracking changes,
+organizing research projects, documenting workflows, and collaborating with others.
+
+**Who it's for:** Earth science students, researchers, and professionals who may have little or no
+experience with version control. No prior Git or GitHub experience is required.
+
+## Learning objectives
+
+By the end of this module, you should be able to:
+
+1. Explain the difference between Git and GitHub.
+2. Describe how version control supports reproducible and transparent Earth science research.
+3. Create a repository and identify its main components.
+4. Track changes to project files using commits.
+5. Use branches and pull requests to propose and review changes.
+6. Download an existing repository and understand the basics of contributing to a shared project.
+7. Identify good practices for documenting research code and managing data in a repository.
+
+## Running example
+
+Throughout the module you will follow one project: **`peru-precip-analysis`**, a small analysis of
+extreme precipitation in Peru. It has three Python scripts: one calculates monthly precipitation anomalies,
+one makes maps, and one compares precipitation with sea surface temperature (SST).
+The data are small and open, so you can follow along without downloading anything large.
+
+## Pages
+
+1. [Why should Earth scientists use GitHub?](01-why-github.qmd)
+2. [Git vs. GitHub: understanding the basics](02-git-vs-github.qmd)
+3. [Create your first Earth science repository](03-first-repo.qmd)
+4. [Track changes and experiment safely](04-track-changes.qmd)
+5. [Collaborate using GitHub](05-collaborate.qmd)
+6. [Good practices for Earth science projects](06-good-practices.qmd)
+
+::: {.callout-tip title="Two ways to work through each demonstration"}
+**Explore mode** needs no software or account: click through a simulated example.
+**Try it yourself** gives optional instructions to do the same thing on your own computer or GitHub account.
+:::

@@ -1,0 +1,106 @@
+---
+title: "Collaborate using GitHub"
+---
+
+**Goal:** see how individual version control becomes collaborative research practice, from a local workflow to an online repository.
+
+## 1. Explain
+
+A collaborator wants to change a map or add a new dataset to the analysis. You don't want their change to replace your working analysis the moment they save it. On GitHub they **propose** the change on a separate **branch**, and others inspect and discuss it before it is merged.
+
+### Sequence
+
+1. **Clone a repository:** download an existing project to your computer.
+2. **Create a branch:** work on a change without immediately changing the main branch.
+3. **Edit and commit:** make a focused change, such as adding a new precipitation plot.
+4. **Push the branch:** send your commits to GitHub.
+5. **Open a pull request:** propose adding your changes to the main branch.
+6. **Review and merge:** discuss the proposed changes, make revisions if needed, and merge them once approved.
+
+```
+main:        A ───────── B ───────────────────── M   ← updated analysis in main
+                          \                     /
+your-branch:               C ── D ── (revise) ─┘
+                           new     commit &     pull request, review, merge
+                           branch  push
+```
+
+### Common misconceptions
+
+::: {.callout-important title="Three things that are often misunderstood"}
+- **`main` is not automatically correct.** It is often treated as the primary version, but it is not guaranteed to work. Teams need testing, review, and clear practices to maintain quality.
+- **Branches do not automatically protect `main`.** They provide a separate line of development. Repository settings and team practices determine how changes are reviewed and merged.
+- **A pull request is not just a record of changes.** It is a mechanism for proposing, discussing, reviewing, and eventually integrating them.
+:::
+
+## 2. Explore
+
+### Anatomy of a pull request
+
+::: {.annotated}
+![A simplified mock-up of a GitHub pull request page](../../assets/images/mock-pr.svg)
+
+- 25,10 | Title and description :: Say what changed and why, so reviewers know what to look for.
+- 13,38 | Conversation tab :: The discussion thread: questions, answers, and review comments.
+- 45,38 | Files changed :: The exact lines added and removed. This is what reviewers read.
+- 36,67 | Review comments :: Reviewers can comment on specific lines and request changes.
+- 83,87 | Merge button :: Enabled when the change is ready. Merging brings the commits into the target branch.
+:::
+
+## 3. Demonstrate
+
+::: {.panel-tabset}
+## Explore mode
+
+A collaborator proposes changing the map color scale:
+
+1. They branch from `main` and commit the change on `update-map-colors`.
+2. They push the branch and open a pull request describing the change.
+3. You inspect the changed files and ask: *Does this still show anomalies correctly?*
+4. They revise, you approve, and the change is merged. Your existing analysis was never overwritten without discussion.
+
+## Try it yourself
+
+```bash
+git clone https://github.com/YOUR-ORG/peru-precip-analysis.git
+cd peru-precip-analysis
+git switch -c add-precip-plot
+# edit files, then:
+git add map_precip.py
+git commit -m "Add monthly precipitation map for 2023 event"
+git push -u origin add-precip-plot
+```
+
+Then open the repository on GitHub and click **Compare & pull request**.
+:::
+
+### Scenario
+
+::: {.scenario}
+**Your collaborator changes the climatological baseline. What would you review before merging?**
+:::
+
+::: {.callout-tip collapse="true" title="Things to look for"}
+- Does the new baseline match the reference period you use in the paper?
+- Are all figures and tables regenerated, or do some still use the old baseline?
+- Is the change documented in the README and the commit message?
+- Do other scripts (maps, SST comparison) depend on the old values?
+:::
+
+## 4. Check
+
+::: {.quiz}
+**What does a pull request do?**
+
+- [ ] Downloads a repository to your computer :: That is `git clone`.
+- [x] Proposes changes from one branch to be discussed, reviewed, and merged into another :: This is the core purpose of a pull request.
+- [ ] Permanently protects the main branch :: Protection comes from repository settings and team practice, not from the pull request itself.
+:::
+
+## 5. Apply
+
+Choose a small change you would like to make to a collaborator's project (a typo in the README counts). Write what you would put in the pull request title and description.
+
+::: {.takeaway}
+Branches and pull requests let you propose changes, get them reviewed, and keep a working analysis intact while you experiment.
+:::
