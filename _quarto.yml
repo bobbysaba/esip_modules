@@ -8,8 +8,8 @@ project:
 
 website:
   title: "ESIP Learning Modules"
-  site-url: https://YOUR-ORG.github.io/esip_modules/   # TODO: update once the repo has a home
-  repo-url: https://github.com/YOUR-ORG/esip_modules   # TODO: update
+  site-url: https://bobbysaba.github.io/esip_modules/   # TODO: update once the repo has a home
+  repo-url: https://github.com/bobbysaba/esip_modules   # TODO: update
   repo-actions: [edit, issue]
   page-navigation: true
   navbar:
